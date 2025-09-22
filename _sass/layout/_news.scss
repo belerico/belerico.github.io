@@ -1,0 +1,65 @@
+.news-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 2rem 0 1rem;
+  font-size: 0.95rem;
+  border: 0;
+}
+
+.news-table td {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border: 0;
+  vertical-align: top;
+}
+
+.news-table tr,
+.news-table td,
+.news-table th {
+  border: 0 !important;
+  background: transparent;
+}
+
+.news-table td:first-child {
+  width: 7.5rem;
+  font-weight: 600;
+  color: var(--link-color, #2a7ae2);
+  white-space: nowrap;
+  padding-right: 1.5rem;
+}
+
+.news-table tr + tr td {
+  padding-top: 0.75rem;
+}
+
+.news-table tr + tr td:first-child {
+  padding-top: 0.75rem;
+}
+
+
+.news-table tr + tr td:not(:first-child) {
+  position: relative;
+}
+
+.news-table tr + tr td:not(:first-child)::before {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .news-table,
+  .news-table tbody,
+  .news-table tr,
+  .news-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .news-table td:first-child {
+    margin-top: 1rem;
+    padding-right: 0;
+  }
+
+  .news-table tr + tr td:first-child {
+    padding-top: 1rem;
+  }
+}

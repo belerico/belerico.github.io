@@ -5,14 +5,193 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
 {% include base_path %}
 
+{% if site.author.googlescholar %}
+<div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
+{% endif %}
+
+<section class="section" id="references">
+  <div>
+    <div id="refs"></div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/citation-js@0.6.8/build/citation.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/citation-js@0.4.0-8" type="text/javascript"></script>
+<script>
+  (async () => {
+    const el = document.getElementById('refs');
+    if (!el) return;
+
+    const Cite =
+      (typeof window.require === 'function' && window.require('citation-js')) ||
+      window.Cite || window.Citation;
+
+    if (!Cite) {
+      el.textContent = 'Citation.js loaded but API not found.';
+      return;
+    }
+
+    // Load refs.bib, fallback to <pre><code>…</code></pre> in #BibTeX
+    let bib;
+    try {
+      const r = await fetch('{{ "/files/ref.bib" | relative_url }}', { cache: 'no-cache' });
+      if (!r.ok) throw new Error('refs.bib not found');
+      bib = await r.text();
+    } catch {
+      const pre = document.querySelector('#BibTeX pre code');
+      if (!pre) {
+        el.textContent = 'References failed to load.';
+        return;
+      }
+      bib = pre.textContent;
+    }
+
+    let cite;
+    try {
+      cite = new Cite(bib);
+    } catch (e) {
+      console.error('[citations] parse error:', e);
+      el.textContent = 'References failed to parse.';
+      return;
+    }
+
+    const getYear = (entry) => {
+      if (entry && entry.issued && Array.isArray(entry.issued['date-parts'])) {
+        const part = entry.issued['date-parts'][0];
+        if (Array.isArray(part) && part.length) {
+          return parseInt(part[0], 10) || 0;
+        }
+      }
+      if (entry && entry.year) {
+        return parseInt(entry.year, 10) || 0;
+      }
+      return 0;
+    };
+
+    const sortedData = [...(cite.data || [])].sort((a, b) => getYear(b) - getYear(a));
+    const formatOptions = {
+      format: 'html',
+      template: 'ama',
+      lang: 'en-US'
+    };
+
+    const bodyDiv = document.createElement('div');
+    bodyDiv.className = 'csl-bib-body';
+
+    sortedData.forEach(item => {
+      const rendered = new Cite([item]).format('bibliography', formatOptions).trim();
+      const temp = document.createElement('div');
+      temp.innerHTML = rendered;
+      const entryDiv = temp.querySelector('.csl-entry');
+      const entry = document.createElement('div');
+      entry.className = entryDiv ? (entryDiv.className || 'csl-entry') : 'csl-entry';
+      entry.innerHTML = entryDiv ? entryDiv.innerHTML : temp.innerHTML;
+      bodyDiv.appendChild(entry);
+    });
+
+    el.innerHTML = '';
+    el.appendChild(bodyDiv);
+
+    const entries = sortedData;
+
+    (function makeNumbered() {
+      const root = document.getElementById('refs');
+      const body = root.querySelector('.csl-bib-body');
+      if (!body) return;
+
+      // Collect entries
+      const entries = [...body.querySelectorAll('.csl-entry')];
+      if (!entries.length) return;
+
+      // Build an ordered list
+      const ol = document.createElement('ol');
+      // preserve class so any CSL CSS you add still applies
+      ol.className = body.className || 'csl-bib-body';
+
+      entries.forEach((div, i) => {
+        const li = document.createElement('li');
+        li.className = div.className || 'csl-entry';
+        li.innerHTML = div.innerHTML;
+        ol.appendChild(li);
+      });
+
+      const highlightNames = ['Belotti, Federico', 'Belotti, F.', 'Federico Belotti'];
+      const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      ol.querySelectorAll('li').forEach(li => {
+        let html = li.innerHTML;
+        highlightNames.forEach(name => {
+          const pattern = new RegExp(escapeRegex(name), 'g');
+          html = html.replace(pattern, `<strong>${name}</strong>`);
+        });
+        li.innerHTML = html;
+      });
+
+      // Replace the CSL body with the ordered list
+      body.replaceWith(ol);
+    })();
+
+    // Optional: stable IDs for inline links <a href="#ref-<key>">
+    const list = el.querySelector('ol, ul') || el;
+    [...list.children].forEach((li, i) => {
+      const key = entries[i] && entries[i].id;
+      if (key) li.id = `ref-${key}`;
+    });
+  })();
+</script>
+<script>
+  // Build a map: bibkey -> citation number
+  function buildCiteIndex() {
+    const refsEl = document.getElementById('refs');
+    const list = refsEl && refsEl.querySelector('ol');
+    const index = new Map();
+    if (!list) return index; // not ready yet
+    [...list.children].forEach((li, i) => {
+      const m = /^ref-(.+)$/.exec(li.id || '');
+      if (m) index.set(m[1], i + 1);
+    });
+    return index;
+  }
+
+  function formatBracketed(nums) {
+    nums.sort((a, b) => a - b);
+    const ranges = [];
+    for (let i = 0; i < nums.length;) {
+      let j = i;
+      while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++;
+      ranges.push(i === j ? `${nums[i]}` : `${nums[i]}–${nums[j]}`);
+      i = j + 1;
+    }
+    return `[${ranges.join(', ')}]`;
+  }
+
+  function renderInlineCitations() {
+    const idx = buildCiteIndex();
+    if (idx.size === 0) return false; // not ready yet
+    document.querySelectorAll('a.cite[data-cite]').forEach(a => {
+      const keys = a.getAttribute('data-cite').split(',').map(s => s.trim()).filter(Boolean);
+      const nums = keys.map(k => idx.get(k)).filter(n => Number.isInteger(n));
+      if (!nums.length) return;
+      a.textContent = formatBracketed(nums);
+      a.setAttribute('href', `#ref-${keys[0]}`);
+    });
+    return true;
+  }
+
+  // Retry until #refs has an <ol>
+  function renderInlineCitationsWhenReady(attempt = 0) {
+    if (renderInlineCitations()) return;
+    if (attempt > 200) return; // ~10s cap at 50ms intervals
+    setTimeout(() => renderInlineCitationsWhenReady(attempt + 1), 50);
+  }
+
+  // Call this AFTER you kick off Citation.js rendering
+  renderInlineCitationsWhenReady();
+</script>
+
 <!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
+<!-- {% if site.publication_category %}
   {% for category in site.publication_category  %}
     {% assign title_shown = false %}
     {% for post in site.publications reversed %}
@@ -30,7 +209,4 @@ author_profile: true
   {% for post in site.publications reversed %}
     {% include archive-single.html %}
   {% endfor %}
-{% endif %}
-
-
-
+{% endif %} -->
