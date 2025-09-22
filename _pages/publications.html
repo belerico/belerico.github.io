@@ -33,7 +33,7 @@ author_profile: true
       return;
     }
 
-    // Load refs.bib, fallback to <pre><code>…</code></pre> in #BibTeX
+    /* Load refs.bib, fallback to <pre><code>…</code></pre> in #BibTeX */
     let bib;
     try {
       const r = await fetch('{{ "/files/ref.bib" | relative_url }}', { cache: 'no-cache' });
@@ -101,13 +101,13 @@ author_profile: true
       const body = root.querySelector('.csl-bib-body');
       if (!body) return;
 
-      // Collect entries
+      /* Collect entries */
       const entries = [...body.querySelectorAll('.csl-entry')];
       if (!entries.length) return;
 
-      // Build an ordered list
+      /* Build an ordered list */
       const ol = document.createElement('ol');
-      // preserve class so any CSL CSS you add still applies
+      /* preserve class so any CSL CSS you add still applies */
       ol.className = body.className || 'csl-bib-body';
 
       entries.forEach((div, i) => {
@@ -128,11 +128,11 @@ author_profile: true
         li.innerHTML = html;
       });
 
-      // Replace the CSL body with the ordered list
+      /* Replace the CSL body with the ordered list */
       body.replaceWith(ol);
     })();
 
-    // Optional: stable IDs for inline links <a href="#ref-<key>">
+    /* Optional: stable IDs for inline links <a href="#ref-<key>"> */
     const list = el.querySelector('ol, ul') || el;
     [...list.children].forEach((li, i) => {
       const key = entries[i] && entries[i].id;
@@ -141,12 +141,12 @@ author_profile: true
   })();
 </script>
 <script>
-  // Build a map: bibkey -> citation number
+  /* Build a map: bibkey -> citation number */
   function buildCiteIndex() {
     const refsEl = document.getElementById('refs');
     const list = refsEl && refsEl.querySelector('ol');
     const index = new Map();
-    if (!list) return index; // not ready yet
+    if (!list) return index; /* not ready yet */
     [...list.children].forEach((li, i) => {
       const m = /^ref-(.+)$/.exec(li.id || '');
       if (m) index.set(m[1], i + 1);
@@ -168,7 +168,7 @@ author_profile: true
 
   function renderInlineCitations() {
     const idx = buildCiteIndex();
-    if (idx.size === 0) return false; // not ready yet
+    if (idx.size === 0) return false; /* not ready yet */
     document.querySelectorAll('a.cite[data-cite]').forEach(a => {
       const keys = a.getAttribute('data-cite').split(',').map(s => s.trim()).filter(Boolean);
       const nums = keys.map(k => idx.get(k)).filter(n => Number.isInteger(n));
@@ -179,14 +179,14 @@ author_profile: true
     return true;
   }
 
-  // Retry until #refs has an <ol>
+  /* Retry until #refs has an <ol> */
   function renderInlineCitationsWhenReady(attempt = 0) {
     if (renderInlineCitations()) return;
-    if (attempt > 200) return; // ~10s cap at 50ms intervals
+    if (attempt > 200) return; /* ~10s cap at 50ms intervals */
     setTimeout(() => renderInlineCitationsWhenReady(attempt + 1), 50);
   }
 
-  // Call this AFTER you kick off Citation.js rendering
+  /* Call this AFTER you kick off Citation.js rendering */
   renderInlineCitationsWhenReady();
 </script>
 
