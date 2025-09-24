@@ -22,6 +22,10 @@ Previously, I was an AI Engineer at [Orobix](https://orobix.com/en/), where I wo
       <td>Starting my PhD at the University of Bergamo focusing on uncertainty-aware LLMs.</td>
     </tr>
     <tr>
+      <td><strong>Sep 2025</strong></td>
+      <td>Our paper titled "Efficient Uncertainty Estimation for LLM-based Entity Linking in Tabular Data" was accepted at Ontology Matching (OM) 2025, co-located with ISWC 2025.</td>
+    </tr>
+    <tr>
       <td><strong>Aug 2025</strong></td>
       <td>Our paper titled "Group-SAE: Efficient Training of Sparse Autoencoders for Large Language Models via Layer Groups" was accepted at EMNLP 2025.</td>
     </tr>
