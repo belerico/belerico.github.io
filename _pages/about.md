@@ -18,6 +18,10 @@ Previously, I was an AI Engineer at [Orobix](https://orobix.com/en/), where I wo
 <table class="news-table">
   <tbody>
     <tr>
+      <td><strong>Mar 2026</strong></td>
+      <td>Our paper “How Good Are LLMs in Disambiguating Entities in Tabular Data? A Comprehensive Study” has been accepted for publication in Data & Knowledge Engineering (Elsevier). The work provides a large-scale evaluation of LLMs for entity disambiguation in tabular data, highlighting strengths, limitations, and future research directions.</td>
+    </tr>
+    <tr>
       <td><strong>Nov 2025</strong></td>
       <td>Starting my PhD at the University of Bergamo focusing on uncertainty-aware LLMs.</td>
     </tr>
