@@ -18,6 +18,10 @@ Previously, I was an AI Engineer at [Orobix](https://orobix.com/en/), where I wo
 <table class="news-table">
   <tbody>
     <tr>
+      <td><strong>Apr 2026</strong></td>
+      <td>Our new paper “Artificial Effort” is out as a preprint. We benchmark 23 LLMs on 8 canonical real-effort tasks from experimental economics and find that most tasks can now be solved accurately and at negligible cost, with monetary incentives having no effect on LLM performance. <a href="https://belerico.github.io/artificial-effort/">Project page</a>.</td>
+    </tr>
+    <tr>
       <td><strong>Mar 2026</strong></td>
       <td>Our paper “How Good Are LLMs in Disambiguating Entities in Tabular Data? A Comprehensive Study” has been accepted for publication in Data & Knowledge Engineering (Elsevier). The work provides a large-scale evaluation of LLMs for entity disambiguation in tabular data, highlighting strengths, limitations, and future research directions.</td>
     </tr>
