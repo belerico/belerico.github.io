@@ -18,6 +18,10 @@ Previously, I was an AI Engineer at [Orobix](https://orobix.com/en/), where I wo
 <table class="news-table">
   <tbody>
     <tr>
+      <td><strong>Sep 2026</strong></td>
+      <td>Our paper “PANDA: Prior-guided Attentional Dual-path Architecture” has been accepted at NeurIPS 2026. PANDA is a plug-in for Hypergraph Neural Networks that pairs a prior-guided attention path with a non-normalized auxiliary path, improving four spatial and spectral HNNs by 5.18 percentage points on average across eight real-world benchmarks. <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/153505">Poster</a> · <a href="https://openreview.net/forum?id=Kq4o9psxtB">OpenReview</a>.</td>
+    </tr>
+    <tr>
       <td><strong>Apr 2026</strong></td>
       <td>Our new paper “Artificial Effort” is out as a preprint. We benchmark 23 LLMs on 8 canonical real-effort tasks from experimental economics and find that most tasks can now be solved accurately and at negligible cost, with monetary incentives having no effect on LLM performance. <a href="https://belerico.github.io/artificial-effort/">Project page</a>.</td>
     </tr>
