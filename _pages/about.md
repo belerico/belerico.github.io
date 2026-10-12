@@ -19,7 +19,7 @@ Previously, I was an AI Engineer at [Orobix](https://orobix.com/en/), where I wo
   <tbody>
     <tr>
       <td><strong>Sep 2026</strong></td>
-      <td>Our paper “PANDA: Prior-guided Attentional Dual-path Architecture” has been accepted at NeurIPS 2026. PANDA is a plug-in for Hypergraph Neural Networks that pairs a prior-guided attention path with a non-normalized auxiliary path, improving four spatial and spectral HNNs by 5.18 percentage points on average across eight real-world benchmarks. <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/153505">Poster</a> · <a href="https://openreview.net/forum?id=Kq4o9psxtB">OpenReview</a>.</td>
+      <td>Our paper “PANDA: Prior-guided Attentional Dual-path Architecture” has been accepted at NeurIPS 2026. PANDA is a plug-in for Hypergraph Neural Networks that pairs a prior-guided attention path with a non-normalized auxiliary path, improving four spatial and spectral HNNs by 5.18 percentage points on average across eight real-world benchmarks. <a href="https://arxiv.org/abs/2610.13635">Paper</a> · <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/153505">Poster</a> · <a href="https://openreview.net/forum?id=Kq4o9psxtB">OpenReview</a>.</td>
     </tr>
     <tr>
       <td><strong>Apr 2026</strong></td>
