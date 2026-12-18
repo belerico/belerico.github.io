@@ -18,6 +18,10 @@ Previously, I was an AI Engineer at [Orobix](https://orobix.com/en/), where I wo
 <table class="news-table">
   <tbody>
     <tr>
+      <td><strong>Dec 2026</strong></td>
+      <td>Our paper “SheaFormer: Sheaf Diffusion as a Structured Multi-Head Operator” has been accepted at ICLR 2027. We show that sheaf diffusion admits an exact decomposition with the additive structure of multi-head attention, and use it to build SheaFormer, a Transformer-style Sheaf Neural Network with role-aware restriction maps that attains the highest average accuracy across twelve directed hypergraph benchmarks, 2.03 points above the strongest baseline. <a href="https://openreview.net/forum?id=0Xk4cLM9I2">OpenReview</a>.</td>
+    </tr>
+    <tr>
       <td><strong>Sep 2026</strong></td>
       <td>Our paper “PANDA: Prior-guided Attentional Dual-path Architecture” has been accepted at NeurIPS 2026. PANDA is a plug-in for Hypergraph Neural Networks that pairs a prior-guided attention path with a non-normalized auxiliary path, improving four spatial and spectral HNNs by 5.18 percentage points on average across eight real-world benchmarks. <a href="https://arxiv.org/abs/2610.13635">Paper</a> · <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/153505">Poster</a> · <a href="https://openreview.net/forum?id=Kq4o9psxtB">OpenReview</a>.</td>
     </tr>
